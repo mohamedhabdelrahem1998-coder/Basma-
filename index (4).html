@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بصمة سمارت لاب - معامل سمارت لاب دايجنوستيك</title>
+
+    <!-- PWA & Mobile App Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="بصمة سمارت لاب">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f172a">
+    <link id="pwa-icon" rel="icon" type="image/svg+xml" href="">
+    <link id="pwa-apple-icon" rel="apple-touch-icon" href="">
+    <link id="pwa-manifest" rel="manifest" href="">
+
+    <style>
+        /* ==========================================
+           DESIGN TOKENS & RESET (100% INLINE CSS)
+           ========================================== */
+        :root {
+            --teal-dark: #0f766e;
+            --teal-main: #0d9488;
+            --teal-light: #ccfbf1;
+            --emerald: #10b981;
+            --emerald-dark: #059669;
+            --amber: #f59e0b;
+            --amber-dark: #d97706;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --red-600: #dc2626;
+            --red-50: #fef2f2;
+            --white: #ffffff;
+            --radius-lg: 16px;
+            --radius-xl: 22px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+            background-color: var(--slate-100);
+            color: var(--slate-900);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ==========================================
+           HEADER
+           ========================================== */
+        header {
+            background: linear-gradient(135deg, var(--slate-900) 0%, #134e4a 100%);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: rgba(20, 184, 166, 0.2);
+            border: 1px solid rgba(94, 234, 212, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #5eead4;
+        }
+
+        .brand-text h1 {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .slogan {
+            font-size: 11px;
+            color: #99f6e4;
+            font-weight: 600;
+        }
+
+        .cloud-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .cloud-badge.connected {
+            background: rgba(16, 185, 129, 0.2);
+            color: #a7f3d0;
+            border-color: rgba(52, 211, 153, 0.4);
+        }
+
+        .cloud-badge.offline {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fde68a;
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #38bdf8;
+        }
+        .cloud-badge.connected .dot { background: #34d399; }
+        .cloud-badge.offline .dot { background: #fbbf24; }
+
+        .btn-header {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            transition: background 0.15s;
+        }
+        .btn-header:hover { background: rgba(255, 255, 255, 0.2); }
+        .btn-header:active { transform: scale(0.97); }
+
+        /* ==========================================
+           MAIN LAYOUT & CARDS
+           ========================================== */
+        main {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px 14px 40px;
+        }
+
+        .employee-wrap {
+            max-width: 560px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .clock-card {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 22px 16px;
+        }
+
+        .clock-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--emerald), var(--teal-dark), var(--slate-900));
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0fdfa;
+            color: var(--teal-dark);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .live-clock {
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--slate-900);
+            letter-spacing: 1px;
+            font-variant-numeric: tabular-nums;
+            direction: ltr;
+        }
+
+        .live-date {
+            font-size: 14px;
+            color: var(--slate-500);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* ==========================================
+           INPUTS & BUTTONS
+           ========================================== */
+        .field-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--slate-600);
+            margin-bottom: 6px;
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--teal-dark);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .code-input {
+            width: 100%;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            padding: 14px;
+            border-radius: 16px;
+            border: 2px solid var(--slate-200);
+            background: var(--slate-50);
+            color: var(--slate-900);
+            outline: none;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .code-input::placeholder {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0;
+            color: #94a3b8;
+        }
+        .code-input:focus {
+            border-color: var(--teal-main);
+            background: var(--white);
+        }
+
+        .input, .select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--slate-200);
+            background: var(--slate-50);
+            color: var(--slate-900);
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+        }
+        .input:focus, .select:focus {
+            border-color: var(--teal-main);
+            background: var(--white);
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .btn-checkin {
+            background: linear-gradient(135deg, var(--teal-dark), var(--emerald));
+            color: var(--white);
+            padding: 16px 12px;
+            font-size: 16px;
+            font-weight: 800;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+        }
+
+        .btn-checkout {
+            background: linear-gradient(135deg, #ea580c, var(--amber));
+            color: var(--white);
+            padding: 16px 12px;
+            font-size: 16px;
+            font-weight: 800;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+        }
+
+        .btn-primary { background: var(--slate-900); color: var(--white); }
+        .btn-teal { background: var(--teal-dark); color: var(--white); }
+        .btn-emerald { background: var(--emerald-dark); color: var(--white); }
+        .btn-light { background: var(--slate-100); color: var(--slate-800); border: 1px solid var(--slate-200); }
+        .btn-danger { background: var(--red-600); color: var(--white); }
+        .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+
+        /* Feedback Box */
+        .feedback-box {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .feedback-loading { background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1e3a8a; }
+        .feedback-success { background: #ecfdf5; border: 2px solid #6ee7b7; color: #065f46; }
+        .feedback-error { background: var(--red-50); border: 2px solid #fecaca; color: #991b1b; }
+        .feedback-sub { font-size: 12px; font-weight: 600; margin-top: 4px; opacity: 0.9; }
+
+        /* Recent List */
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pill {
+            background: var(--slate-100);
+            color: var(--slate-600);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .recent-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+            margin-bottom: 8px;
+        }
+        .recent-left { display: flex; align-items: center; gap: 10px; }
+        .code-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .badge-in { background: #d1fae5; color: #065f46; }
+        .badge-out { background: #fef3c7; color: #92400e; }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* ==========================================
+           ADMIN PANEL
+           ========================================== */
+        .admin-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+        }
+        .tab-btn {
+            flex-shrink: 0;
+            background: var(--white);
+            color: var(--slate-600);
+            border: 1px solid var(--slate-200);
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tab-btn.active {
+            background: var(--slate-900);
+            color: var(--white);
+            border-color: var(--slate-900);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-label { font-size: 11px; color: var(--slate-500); font-weight: 700; }
+        .stat-val { font-size: 24px; font-weight: 900; color: var(--teal-dark); margin-top: 2px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .full-col { grid-column: 1 / -1; }
+
+        .filters-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+        .filters-row > * { flex: 1 1 130px; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: right;
+        }
+        th {
+            background: var(--slate-50);
+            color: var(--slate-600);
+            font-weight: 800;
+            padding: 10px;
+            border-bottom: 1px solid var(--slate-200);
+            white-space: nowrap;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--slate-100);
+            white-space: nowrap;
+        }
+        tr:last-child td { border-bottom: none; }
+
+        .list-card {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .paste-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Toggle Switch */
+        .switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+            cursor: pointer;
+        }
+        .switch-row input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--teal-dark);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        details {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+        summary {
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--slate-900);
+        }
+        details ol {
+            margin: 10px 18px 4px 0;
+            font-size: 13px;
+            color: var(--slate-600);
+        }
+        details li { margin-bottom: 4px; }
+
+        /* ==========================================
+           MODALS & TOAST
+           ========================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 50;
+        }
+        .modal-box {
+            background: var(--white);
+            border-radius: 22px;
+            max-width: 380px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        .modal-title {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        #toast-box {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            max-width: 90%;
+            width: 340px;
+            pointer-events: none;
+        }
+        .toast {
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+        .toast.success { background: var(--emerald-dark); }
+        .toast.error { background: var(--red-600); }
+
+        @media (max-width: 560px) {
+            .action-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .live-clock { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         TOP HEADER
+         ========================================== -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                        <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                        <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                        <path d="M2 12a10 10 0 0 1 18-6"/>
+                        <path d="M2 16h.01"/>
+                        <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                        <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                        <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                        <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>معامل سمارت لاب دايجنوستيك</h1>
+                    <div class="brand-sub">
+                        <span class="slogan">ثقة تستند إلى الدقة</span>
+                        <span id="cloud-badge" class="cloud-badge">
+                            <span class="dot"></span>
+                            <span id="cloud-text">وضع محلي</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-header" onclick="handleAdminClick()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span id="admin-btn-label">لوحة الإدارة</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================
+             VIEW 1: EMPLOYEE ATTENDANCE SCREEN
+             ========================================== -->
+        <section id="view-employee" class="employee-wrap">
+
+            <!-- Live Clock Card -->
+            <div class="card clock-card">
+                <div class="live-pill">التوقيت المباشر</div>
+                <div id="live-clock" class="live-clock">--:-- --</div>
+                <div id="live-date" class="live-date">...</div>
+            </div>
+
+            <!-- Punch Card -->
+            <div class="card">
+                <div class="field-label">
+                    <label for="emp-code-input">رقم كود الموظف</label>
+                    <button type="button" class="link-btn" onclick="toggleQuickSelect()">اختر اسمك من القائمة</button>
+                </div>
+                <input type="text" id="emp-code-input" class="code-input" inputmode="numeric" autocomplete="off" placeholder="أدخل الكود (مثال: 101)">
+
+                <div id="quick-select-box" class="hidden" style="margin-top: 10px;">
+                    <select id="quick-emp-select" class="select" onchange="onQuickSelect(this.value)">
+                        <option value="">-- اختر اسمك --</option>
+                    </select>
+                </div>
+
+                <div class="action-grid">
+                    <button id="btn-in" class="btn btn-checkin" onclick="submitPunch('حضور')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        تسجيل حضور
+                    </button>
+                    <button id="btn-out" class="btn btn-checkout" onclick="submitPunch('انصراف')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        تسجيل انصراف
+                    </button>
+                </div>
+
+                <div id="punch-feedback" class="hidden"></div>
+            </div>
+
+            <!-- Today's Recent Punches -->
+            <div class="card">
+                <div class="section-head">
+                    <h2 class="section-title">آخر البصمات اليوم</h2>
+                    <span id="today-count" class="pill">0 سجل</span>
+                </div>
+                <div id="today-list"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 2: ADMIN PANEL
+             ========================================== -->
+        <section id="view-admin" class="hidden">
+            <div class="card admin-bar">
+                <div>
+                    <h2 style="font-size: 17px; font-weight: 800;">لوحة إدارة سمارت لاب</h2>
+                    <p style="font-size: 12px; color: var(--slate-500);">متابعة الحضور، الموظفين، الفروع، والربط السحابي</p>
+                </div>
+                <button class="btn btn-light btn-sm" onclick="showEmployeeView()">العودة لشاشة البصمة</button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button id="tab-logs" class="tab-btn active" onclick="switchTab('logs')">سجل الحضور</button>
+                <button id="tab-employees" class="tab-btn" onclick="switchTab('employees')">الموظفين والأكواد</button>
+                <button id="tab-branches" class="tab-btn" onclick="switchTab('branches')">الفروع والمواقع</button>
+                <button id="tab-settings" class="tab-btn" onclick="switchTab('settings')">الإعدادات والربط السحابي</button>
+            </div>
+
+            <!-- TAB 1: LOGS -->
+            <div id="panel-logs">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">إجمالي حضور اليوم</div>
+                        <div id="stat-total" class="stat-val">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">فرع المعصرة (اليوم)</div>
+                        <div id="stat-maasara" class="stat-val" style="color: var(--emerald-dark);">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">فرع مصر القديمة (اليوم)</div>
+                        <div id="stat-oldcairo" class="stat-val" style="color: var(--slate-900);">0</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="filters-row">
+                        <select id="filter-branch" class="select" onchange="renderLogsTable()">
+                            <option value="">كل الفروع</option>
+                        </select>
+                        <input type="date" id="filter-date" class="input" onchange="renderLogsTable()">
+                        <button class="btn btn-light btn-sm" onclick="resetLogFilters()">عرض الكل</button>
+                        <button id="btn-sync-now" class="btn btn-primary btn-sm" onclick="pullFromCloud(true)">تحديث الآن</button>
+                        <button class="btn btn-emerald btn-sm" onclick="exportCSV()">تصدير Excel (CSV)</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الموظف</th>
+                                    <th>الكود</th>
+                                    <th>الفرع</th>
+                                    <th>النوع</th>
+                                    <th>الوقت</th>
+                                    <th>التاريخ</th>
+                                    <th>المسافة</th>
+                                    <th>حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: EMPLOYEES -->
+            <div id="panel-employees" class="hidden">
+                <div class="card" style="margin-bottom: 14px;">
+                    <div class="section-head">
+                        <h3 id="emp-form-heading" class="section-title">إضافة موظف جديد</h3>
+                        <button id="btn-cancel-emp" class="link-btn hidden" style="color: var(--red-600);" onclick="resetEmpForm()">إلغاء التعديل</button>
+                    </div>
+                    <form id="form-emp" onsubmit="saveEmployee(event)" class="form-grid">
+                        <input type="hidden" id="emp-id">
+                        <div>
+                            <label class="field-label">اسم الموظف *</label>
+                            <input type="text" id="emp-name" class="input" required placeholder="مثال: د. أحمد محمود">
+                        </div>
+                        <div>
+                            <label class="field-label">كود البصمة *</label>
+                            <input type="text" id="emp-code" class="input" required inputmode="numeric" placeholder="مثال: 101">
+                        </div>
+                        <div class="full-col">
+                            <label class="field-label">الفرع المخصص</label>
+                            <select id="emp-branch" class="select"></select>
+                        </div>
+                        <div class="full-col">
+                            <button type="submit" class="btn btn-teal" style="width: 100%;">حفظ بيانات الموظف</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="section-head">
+                        <h3 class="section-title">الموظفين المسجلين</h3>
+                        <span id="emp-count" class="pill">0 موظف</span>
+                    </div>
+                    <div id="employees-list"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: BRANCHES -->
+            <div id="panel-branches" class="hidden">
+                <div class="card" style="margin-bottom: 14px;">
+                    <div class="section-head">
+                        <h3 id="branch-form-heading" class="section-title">إضافة أو تعديل فرع</h3>
+                        <button id="btn-cancel-branch" class="link-btn hidden" style="color: var(--red-600);" onclick="resetBranchForm()">إلغاء التعديل</button>
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <button type="button" id="btn-grab-gps" class="btn btn-teal" style="width: 100%;" onclick="grabCurrentGPS()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
+                            التقاط موقعي الحالي (GPS) وأنت داخل المعمل
+                        </button>
+                    </div>
+
+                    <div class="paste-box">
+                        <label class="field-label" style="color: #1e3a8a;">لصق إحداثيات من خرائط جوجل (اختياري)</label>
+                        <input type="text" id="paste-coords" class="input" dir="ltr" placeholder="مثال: 29.9056, 31.2995" oninput="handlePasteCoords(this.value)">
+                    </div>
+
+                    <form id="form-branch" onsubmit="saveBranch(event)" class="form-grid">
+                        <input type="hidden" id="branch-id">
+                        <div>
+                            <label class="field-label">اسم الفرع *</label>
+                            <input type="text" id="branch-name" class="input" required placeholder="مثال: فرع المعصرة">
+                        </div>
+                        <div>
+                            <label class="field-label">العنوان</label>
+                            <input type="text" id="branch-address" class="input" placeholder="مثال: شارع السكة الحديد">
+                        </div>
+                        <div>
+                            <label class="field-label">خط العرض (Latitude) *</label>
+                            <input type="number" step="any" id="branch-lat" class="input" dir="ltr" required placeholder="29.9056">
+                        </div>
+                        <div>
+                            <label class="field-label">خط الطول (Longitude) *</label>
+                            <input type="number" step="any" id="branch-lng" class="input" dir="ltr" required placeholder="31.2995">
+                        </div>
+                        <div class="full-col">
+                            <label class="field-label">نطاق السماح (بالمتر) *</label>
+                            <input type="number" id="branch-radius" class="input" required min="20" max="2000" value="100">
+                        </div>
+                        <div class="full-col">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">حفظ بيانات الفرع</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 class="section-title" style="margin-bottom: 12px;">الفروع المسجلة</h3>
+                    <div id="branches-list"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: SETTINGS & CLOUD SYNC -->
+            <div id="panel-settings" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="card">
+                    <h3 class="section-title" style="margin-bottom: 6px;">الربط السحابي (Firebase Realtime Database)</h3>
+                    <p style="font-size: 12px; color: var(--slate-500); margin-bottom: 12px;">
+                        أدخل رابط قاعدة بيانات Firebase Realtime Database لتظهر بصمات الموظفين من موبايلاتهم على موبايلك تلقائياً.
+                    </p>
+                    <form onsubmit="saveAndTestCloud(event)" style="display: flex; flex-direction: column; gap: 10px;">
+                        <input type="url" id="cloud-url-input" class="input" dir="ltr" placeholder="https://your-project-default-rtdb.firebaseio.com">
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <button type="submit" id="btn-test-cloud" class="btn btn-teal" style="flex: 1;">حفظ واختبار الربط السحابي</button>
+                            <button type="button" class="btn btn-light" onclick="disableCloud()">الوضع المحلي</button>
+                        </div>
+                        <div id="cloud-feedback" class="hidden feedback-box" style="margin-top: 4px;"></div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 class="section-title" style="margin-bottom: 10px;">حماية البصمة</h3>
+                    <label class="switch-row">
+                        <span style="font-size: 13px; font-weight: 700;">منع بصمة أكثر من موظف من نفس الموبايل في نفس اليوم</span>
+                        <input type="checkbox" id="toggle-anti-cheat" onchange="toggleAntiCheat(this.checked)">
+                    </label>
+                </div>
+
+                <div class="card">
+                    <h3 class="section-title" style="margin-bottom: 6px;">تغيير رمز لوحة الإدارة (PIN)</h3>
+                    <p style="font-size: 12px; color: var(--slate-500); margin-bottom: 10px;">الرمز الافتراضي: <strong>1234</strong></p>
+                    <form onsubmit="updateAdminPin(event)" style="display: flex; gap: 8px;">
+                        <input type="password" id="new-pin-input" class="input" inputmode="numeric" minlength="4" required placeholder="أدخل الرمز الجديد (4 أرقام+)">
+                        <button type="submit" class="btn btn-primary" style="flex-shrink: 0;">تحديث</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <details>
+                        <summary>طريقة تثبيت التطبيق بأيقونة على الموبايل (أندرويد وآيفون)</summary>
+                        <p style="font-size: 12px; font-weight: 700; color: var(--teal-dark); margin-top: 10px;">أندرويد (متصفح Chrome):</p>
+                        <ol>
+                            <li>افتح رابط التطبيق في متصفح Chrome.</li>
+                            <li>اضغط على الـ 3 نقاط في الأعلى (⋮).</li>
+                            <li>اختر <strong>الإضافة إلى الشاشة الرئيسية</strong> ثم <strong>تثبيت</strong>.</li>
+                        </ol>
+                        <p style="font-size: 12px; font-weight: 700; color: var(--teal-dark); margin-top: 10px;">آيفون (متصفح Safari):</p>
+                        <ol>
+                            <li>افتح رابط التطبيق في متصفح Safari.</li>
+                            <li>اضغط على زر المشاركة في الأسفل (مربع يخرج منه سهم).</li>
+                            <li>اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong> ثم <strong>إضافة</strong>.</li>
+                        </ol>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         MODAL: ADMIN PIN
+         ========================================== -->
+    <div id="modal-pin" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <h3 class="modal-title">دخول لوحة الإدارة</h3>
+            <p style="font-size: 12px; color: var(--slate-500); margin-bottom: 12px;">أدخل رمز الإدارة (الافتراضي: <strong>1234</strong>)</p>
+            <form onsubmit="checkPin(event)">
+                <input type="password" id="pin-input" class="code-input" inputmode="numeric" required placeholder="••••" style="margin-bottom: 10px;">
+                <p id="pin-error" class="hidden" style="color: var(--red-600); font-size: 12px; font-weight: 700; text-align: center; margin-bottom: 10px;">الرمز غير صحيح</p>
+                <div style="display: flex; gap: 8px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">دخول</button>
+                    <button type="button" class="btn btn-light" onclick="closePinModal()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: CONFIRMATION
+         ========================================== -->
+    <div id="modal-confirm" class="modal-backdrop hidden">
+        <div class="modal-box" style="text-align: center;">
+            <h3 id="confirm-title" class="modal-title">تأكيد</h3>
+            <p id="confirm-msg" style="font-size: 13px; color: var(--slate-500); margin-bottom: 16px;"></p>
+            <div style="display: flex; gap: 8px;">
+                <button id="confirm-yes" class="btn btn-danger" style="flex: 1;">نعم، احذف</button>
+                <button class="btn btn-light" style="flex: 1;" onclick="closeConfirm()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box"></div>
+
+    <script>
+        /* ==========================================
+           STATE & DEFAULT DATA (ZERO DEPENDENCIES)
+           ========================================== */
+        const KEY_DATA = 'smartlab_lite_data_v1';
+        const KEY_CLOUD = 'smartlab_lite_cloud_v1';
+        const KEY_DEVICE = 'smartlab_lite_device_v1';
+
+        const DEFAULT_STATE = {
+            branches: [
+                { id: 'b_maasara', name: 'فرع المعصرة', address: 'شارع السكة الحديد - المعصرة', lat: 29.9056, lng: 31.2995, radius: 100 },
+                { id: 'b_oldcairo', name: 'فرع مصر القديمة', address: 'عيادات خير وبركة - عزبة خير الله', lat: 29.9942, lng: 31.2368, radius: 100 }
+            ],
+            employees: [
+                { id: 'e_101', name: 'د. أحمد محمود', code: '101', branchId: 'b_maasara' },
+                { id: 'e_102', name: 'أ. سارة علي', code: '102', branchId: 'b_maasara' },
+                { id: 'e_103', name: 'د. كريم حسن', code: '103', branchId: 'b_oldcairo' },
+                { id: 'e_104', name: 'أ. محمد طارق', code: '104', branchId: 'any' }
+            ],
+            logs: [],
+            settings: { pin: '1234', antiCheat: true },
+            updatedAt: 0
+        };
+
+        let state = loadState();
+        let cloudUrl = (localStorage.getItem(KEY_CLOUD) || '').trim().replace(/\/+$/, '');
+        let isAdminOpen = false;
+        let isAdminAuth = false;
+        let confirmCallback = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(KEY_DATA);
+                if (!raw) {
+                    const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                    localStorage.setItem(KEY_DATA, JSON.stringify(fresh));
+                    return fresh;
+                }
+                const parsed = JSON.parse(raw);
+                return {
+                    branches: Array.isArray(parsed.branches) && parsed.branches.length ? parsed.branches : JSON.parse(JSON.stringify(DEFAULT_STATE.branches)),
+                    employees: Array.isArray(parsed.employees) ? parsed.employees : JSON.parse(JSON.stringify(DEFAULT_STATE.employees)),
+                    logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+                    settings: {
+                        pin: parsed.settings && parsed.settings.pin ? String(parsed.settings.pin) : '1234',
+                        antiCheat: parsed.settings && typeof parsed.settings.antiCheat === 'boolean' ? parsed.settings.antiCheat : true
+                    },
+                    updatedAt: parsed.updatedAt || 0
+                };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+
+        function saveState(sync = true) {
+            state.updatedAt = Date.now();
+            try {
+                localStorage.setItem(KEY_DATA, JSON.stringify(state));
+            } catch (e) {}
+            renderAll();
+            if (sync && cloudUrl) pushToCloud();
+        }
+
+        /* ==========================================
+           PWA DYNAMIC ICON & MANIFEST
+           ========================================== */
+        function initPWA() {
+            try {
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0f172a"/><circle cx="256" cy="215" r="105" fill="none" stroke="#10b981" stroke-width="22" stroke-dasharray="30 16"/><circle cx="256" cy="215" r="60" fill="none" stroke="#ffffff" stroke-width="20"/><circle cx="256" cy="215" r="22" fill="#14b8a6"/><text x="256" y="405" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="56">سمارت لاب</text></svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+                document.getElementById('pwa-icon').href = iconUrl;
+                document.getElementById('pwa-apple-icon').href = iconUrl;
+                const manifest = {
+                    name: 'بصمة سمارت لاب',
+                    short_name: 'بصمة سمارت لاب',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#f1f5f9',
+                    theme_color: '#0f172a',
+                    dir: 'rtl',
+                    lang: 'ar',
+                    icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
+            } catch (e) {}
+        }
+
+        /* ==========================================
+           CLOCK & DATE
+           ========================================== */
+        function formatTime12(d) {
+            const h = d.getHours();
+            const m = String(d.getMinutes()).padStart(2, '0');
+            const p = h >= 12 ? 'م' : 'ص';
+            const h12 = String(h % 12 || 12).padStart(2, '0');
+            return `${h12}:${m} ${p}`;
+        }
+
+        function getISODate(d) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').textContent = formatTime12(now);
+            try {
+                document.getElementById('live-date').textContent = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            } catch (e) {
+                document.getElementById('live-date').textContent = getISODate(now);
+            }
+        }
+
+        /* ==========================================
+           GPS & HAVERSINE FORMULA
+           ========================================== */
+        function haversineMeters(lat1, lon1, lat2, lon2) {
+            const R = 6371000;
+            const rad = x => x * Math.PI / 180;
+            const dLat = rad(lat2 - lat1);
+            const dLon = rad(lon2 - lon1);
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2;
+            return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+
+        function getGPS() {
+            return new Promise((resolve, reject) => {
+                if (!navigator.geolocation) {
+                    reject(new Error('المتصفح لا يدعم تحديد الموقع (GPS)'));
+                    return;
+                }
+                navigator.geolocation.getCurrentPosition(
+                    resolve,
+                    err => {
+                        if (err.code === 1) reject(new Error('تم رفض إذن الموقع (GPS). اسمح بالوصول للموقع من إعدادات المتصفح.'));
+                        else if (err.code === 2) reject(new Error('تعذر تحديد موقعك. تأكد من تشغيل الـ GPS في الهاتف.'));
+                        else reject(new Error('انتهت مهلة تحديد الموقع. حاول مرة أخرى.'));
+                    },
+                    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+                );
+            });
+        }
+
+        /* ==========================================
+           ATTENDANCE SUBMISSION
+           ========================================== */
+        async function submitPunch(type) {
+            const code = document.getElementById('emp-code-input').value.trim();
+            if (!code) return showFeedback('error', 'يرجى إدخال كود الموظف أولاً');
+            if (!state.branches.length) return showFeedback('error', 'لا توجد فروع مسجلة في النظام');
+
+            const emp = state.employees.find(e => String(e.code).trim() === code);
+            if (!emp) return showFeedback('error', `الكود (${code}) غير مسجل في النظام`, 'تأكد من الكود أو راجع الإدارة');
+
+            const today = getISODate(new Date());
+            if (state.settings.antiCheat) {
+                try {
+                    const last = JSON.parse(localStorage.getItem(KEY_DEVICE) || 'null');
+                    if (last && last.date === today && String(last.code) !== String(emp.code)) {
+                        return showFeedback('error', 'غير مسموح ببصمة موظف آخر من نفس الموبايل اليوم', `تم تسجيل بصمة اليوم من هذا الجهاز للموظف (${last.name})`);
+                    }
+                } catch (e) {}
+            }
+
+            setPunchLoading(true);
+            showFeedback('loading', 'جاري تحديد موقعك الجغرافي (GPS)...');
+
+            try {
+                const pos = await getGPS();
+                const uLat = pos.coords.latitude;
+                const uLng = pos.coords.longitude;
+
+                let targetBranch = null;
+                let dist = Infinity;
+
+                if (emp.branchId && emp.branchId !== 'any') {
+                    targetBranch = state.branches.find(b => b.id === emp.branchId);
+                    if (!targetBranch) {
+                        setPunchLoading(false);
+                        return showFeedback('error', 'الفرع المخصص لهذا الموظف غير موجود حالياً');
+                    }
+                    dist = haversineMeters(uLat, uLng, Number(targetBranch.lat), Number(targetBranch.lng));
+                    const maxR = Number(targetBranch.radius) || 100;
+                    if (dist > maxR) {
+                        setPunchLoading(false);
+                        return showFeedback('error', `أنت خارج نطاق ${targetBranch.name} بمسافة ${dist} متر`, `النطاق المسموح هو ${maxR} متر فقط`);
+                    }
+                } else {
+                    for (const b of state.branches) {
+                        const d = haversineMeters(uLat, uLng, Number(b.lat), Number(b.lng));
+                        if (d < dist) { dist = d; targetBranch = b; }
+                    }
+                    const maxR = Number(targetBranch.radius) || 100;
+                    if (dist > maxR) {
+                        setPunchLoading(false);
+                        return showFeedback('error', `أنت خارج نطاق أقرب فرع (${targetBranch.name}) بمسافة ${dist} متر`, `النطاق المسموح هو ${maxR} متر فقط`);
+                    }
+                }
+
+                const now = new Date();
+                const timeStr = formatTime12(now);
+                const record = {
+                    id: 'log_' + now.getTime() + '_' + Math.random().toString(36).slice(2, 6),
+                    empName: emp.name,
+                    empCode: String(emp.code),
+                    branchName: targetBranch.name,
+                    type: type,
+                    time: timeStr,
+                    date: today,
+                    ts: now.getTime(),
+                    dist: dist
+                };
+
+                state.logs.unshift(record);
+                localStorage.setItem(KEY_DEVICE, JSON.stringify({ date: today, code: String(emp.code), name: emp.name }));
+                saveState(true);
+
+                showFeedback('success', `تم تسجيل ال${type} بنجاح • ${emp.name}`, `${targetBranch.name} • الساعة ${timeStr} • المسافة ${dist} متر`);
+                document.getElementById('emp-code-input').value = '';
+                document.getElementById('quick-emp-select').value = '';
+            } catch (err) {
+                showFeedback('error', err.message || 'تعذر تسجيل البصمة');
+            } finally {
+                setPunchLoading(false);
+            }
+        }
+
+        function setPunchLoading(loading) {
+            document.getElementById('btn-in').disabled = loading;
+            document.getElementById('btn-out').disabled = loading;
+        }
+
+        function showFeedback(type, title, sub = '') {
+            const el = document.getElementById('punch-feedback');
+            el.className = `feedback-box feedback-${type}`;
+            el.innerHTML = `<div>${escapeHTML(title)}</div>${sub ? `<div class="feedback-sub">${escapeHTML(sub)}</div>` : ''}`;
+        }
+
+        /* ==========================================
+           FIREBASE REST API CLOUD SYNC (5s TIMEOUT)
+           ========================================== */
+        function setCloudBadge(status) {
+            const badge = document.getElementById('cloud-badge');
+            const text = document.getElementById('cloud-text');
+            badge.className = 'cloud-badge' + (status === 'connected' ? ' connected' : status === 'offline' ? ' offline' : '');
+            text.textContent = status === 'connected' ? 'متصل سحابياً' : status === 'offline' ? 'غير متصل' : 'وضع محلي';
+        }
+
+        async function fetchTimeout(url, opts = {}, ms = 5000) {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), ms);
+            try {
+                const res = await fetch(url, { ...opts, signal: ctrl.signal });
+                clearTimeout(t);
+                return res;
+            } catch (e) {
+                clearTimeout(t);
+                throw e;
+            }
+        }
+
+        async function pushToCloud() {
+            if (!cloudUrl) return setCloudBadge('local');
+            try {
+                const res = await fetchTimeout(`${cloudUrl}/smartlab_data.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(state)
+                }, 5000);
+                if (!res.ok) throw new Error();
+                setCloudBadge('connected');
+            } catch (e) {
+                setCloudBadge('offline');
+            }
+        }
+
+        async function pullFromCloud(notify = false) {
+            if (!cloudUrl) {
+                setCloudBadge('local');
+                if (notify) showToast('أنت في الوضع المحلي. أضف رابط Firebase من الإعدادات.', 'info');
+                return;
+            }
+            const btn = document.getElementById('btn-sync-now');
+            if (btn && notify) btn.disabled = true;
+            try {
+                const res = await fetchTimeout(`${cloudUrl}/smartlab_data.json`, { method: 'GET' }, 5000);
+                if (!res.ok) throw new Error();
+                const remote = await res.json();
+                if (remote && typeof remote === 'object') {
+                    const map = new Map();
+                    (state.logs || []).forEach(r => map.set(r.id, r));
+                    (remote.logs || []).forEach(r => map.set(r.id, r));
+                    const mergedLogs = Array.from(map.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+                    if ((remote.updatedAt || 0) >= (state.updatedAt || 0)) {
+                        state = {
+                            branches: Array.isArray(remote.branches) && remote.branches.length ? remote.branches : state.branches,
+                            employees: Array.isArray(remote.employees) ? remote.employees : state.employees,
+                            logs: mergedLogs,
+                            settings: remote.settings || state.settings,
+                            updatedAt: remote.updatedAt || Date.now()
+                        };
+                    } else {
+                        state.logs = mergedLogs;
+                    }
+                    localStorage.setItem(KEY_DATA, JSON.stringify(state));
+                    renderAll();
+                } else {
+                    await pushToCloud();
+                }
+                setCloudBadge('connected');
+                if (notify) showToast('تم التحديث من السحابة بنجاح', 'success');
+            } catch (e) {
+                setCloudBadge('offline');
+                if (notify) showToast('تعذر الاتصال بالسحابة حالياً', 'error');
+            } finally {
+                if (btn && notify) btn.disabled = false;
+            }
+        }
+
+        async function saveAndTestCloud(e) {
+            e.preventDefault();
+            const raw = document.getElementById('cloud-url-input').value.trim().replace(/\/+$/, '');
+            const fb = document.getElementById('cloud-feedback');
+            const btn = document.getElementById('btn-test-cloud');
+            if (!raw) return disableCloud();
+
+            btn.disabled = true;
+            fb.className = 'feedback-box feedback-loading';
+            fb.textContent = 'جاري اختبار الاتصال...';
+
+            try {
+                const res = await fetchTimeout(`${raw}/smartlab_data.json`, { method: 'GET' }, 5000);
+                if (!res.ok) throw new Error('تأكد من تفعيل صلاحيات القراءة والكتابة في Firebase Rules');
+                cloudUrl = raw;
+                localStorage.setItem(KEY_CLOUD, cloudUrl);
+                await pullFromCloud(false);
+                fb.className = 'feedback-box feedback-success';
+                fb.textContent = 'تم الربط السحابي بنجاح! البيانات تتزامن الآن بين الموبايلات.';
+                showToast('تم تفعيل الربط السحابي', 'success');
+            } catch (err) {
+                fb.className = 'feedback-box feedback-error';
+                fb.textContent = err.name === 'AbortError' ? 'انتهت مهلة الاتصال (5 ثواني). تأكد من الرابط والإنترنت.' : (err.message || 'فشل الاتصال بالرابط');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function disableCloud() {
+            cloudUrl = '';
+            localStorage.removeItem(KEY_CLOUD);
+            document.getElementById('cloud-url-input').value = '';
+            document.getElementById('cloud-feedback').className = 'hidden';
+            setCloudBadge('local');
+            showToast('تم التحويل للوضع المحلي', 'info');
+        }
+
+        /* ==========================================
+           ADMIN NAVIGATION & AUTH
+           ========================================== */
+        function handleAdminClick() {
+            if (isAdminOpen) showEmployeeView();
+            else if (isAdminAuth) showAdminView();
+            else openPinModal();
+        }
+
+        function openPinModal() {
+            document.getElementById('pin-input').value = '';
+            document.getElementById('pin-error').classList.add('hidden');
+            document.getElementById('modal-pin').classList.remove('hidden');
+            setTimeout(() => document.getElementById('pin-input').focus(), 60);
+        }
+
+        function closePinModal() {
+            document.getElementById('modal-pin').classList.add('hidden');
+        }
+
+        function checkPin(e) {
+            e.preventDefault();
+            const val = document.getElementById('pin-input').value.trim();
+            if (val === state.settings.pin) {
+                isAdminAuth = true;
+                closePinModal();
+                showAdminView();
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        }
+
+        function showAdminView() {
+            isAdminOpen = true;
+            document.getElementById('view-employee').classList.add('hidden');
+            document.getElementById('view-admin').classList.remove('hidden');
+            document.getElementById('admin-btn-label').textContent = 'شاشة البصمة';
+            renderAll();
+        }
+
+        function showEmployeeView() {
+            isAdminOpen = false;
+            document.getElementById('view-admin').classList.add('hidden');
+            document.getElementById('view-employee').classList.remove('hidden');
+            document.getElementById('admin-btn-label').textContent = 'لوحة الإدارة';
+        }
+
+        function switchTab(tab) {
+            ['logs', 'employees', 'branches', 'settings'].forEach(t => {
+                document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+                document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+            });
+            if (tab === 'settings') {
+                document.getElementById('cloud-url-input').value = cloudUrl;
+                document.getElementById('toggle-anti-cheat').checked = state.settings.antiCheat;
+            }
+        }
+
+        /* ==========================================
+           CRUD: EMPLOYEES & BRANCHES
+           ========================================== */
+        function saveEmployee(e) {
+            e.preventDefault();
+            const id = document.getElementById('emp-id').value;
+            const name = document.getElementById('emp-name').value.trim();
+            const code = document.getElementById('emp-code').value.trim();
+            const branchId = document.getElementById('emp-branch').value || 'any';
+
+            if (state.employees.some(x => String(x.code) === code && x.id !== id)) {
+                return showToast('هذا الكود مستخدم لموظف آخر', 'error');
+            }
+
+            if (id) {
+                const idx = state.employees.findIndex(x => x.id === id);
+                if (idx > -1) state.employees[idx] = { id, name, code, branchId };
+                showToast('تم تحديث بيانات الموظف', 'success');
+            } else {
+                state.employees.push({ id: 'e_' + Date.now(), name, code, branchId });
+                showToast('تمت إضافة الموظف بنجاح', 'success');
+            }
+            saveState(true);
+            resetEmpForm();
+        }
+
+        function editEmployee(id) {
+            const emp = state.employees.find(x => x.id === id);
+            if (!emp) return;
+            document.getElementById('emp-id').value = emp.id;
+            document.getElementById('emp-name').value = emp.name;
+            document.getElementById('emp-code').value = emp.code;
+            document.getElementById('emp-branch').value = emp.branchId || 'any';
+            document.getElementById('emp-form-heading').textContent = 'تعديل موظف: ' + emp.name;
+            document.getElementById('btn-cancel-emp').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetEmpForm() {
+            document.getElementById('form-emp').reset();
+            document.getElementById('emp-id').value = '';
+            document.getElementById('emp-form-heading').textContent = 'إضافة موظف جديد';
+            document.getElementById('btn-cancel-emp').classList.add('hidden');
+        }
+
+        function deleteEmployee(id, name) {
+            openConfirm('حذف موظف', `هل تريد حذف (${name}) من النظام؟`, () => {
+                state.employees = state.employees.filter(x => x.id !== id);
+                saveState(true);
+                showToast('تم حذف الموظف', 'success');
+            });
+        }
+
+        async function grabCurrentGPS() {
+            const btn = document.getElementById('btn-grab-gps');
+            btn.disabled = true;
+            try {
+                const pos = await getGPS();
+                document.getElementById('branch-lat').value = pos.coords.latitude.toFixed(6);
+                document.getElementById('branch-lng').value = pos.coords.longitude.toFixed(6);
+                showToast('تم التقاط موقعك الحالي بنجاح!', 'success');
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function handlePasteCoords(val) {
+            const parts = val.split(',').map(s => s.trim());
+            if (parts.length === 2 && !isNaN(parseFloat(parts[0])) && !isNaN(parseFloat(parts[1]))) {
+                document.getElementById('branch-lat').value = parseFloat(parts[0]).toFixed(6);
+                document.getElementById('branch-lng').value = parseFloat(parts[1]).toFixed(6);
+            }
+        }
+
+        function saveBranch(e) {
+            e.preventDefault();
+            const id = document.getElementById('branch-id').value;
+            const name = document.getElementById('branch-name').value.trim();
+            const address = document.getElementById('branch-address').value.trim();
+            const lat = parseFloat(document.getElementById('branch-lat').value);
+            const lng = parseFloat(document.getElementById('branch-lng').value);
+            const radius = parseInt(document.getElementById('branch-radius').value, 10) || 100;
+
+            if (isNaN(lat) || isNaN(lng)) return showToast('يرجى إدخال إحداثيات صحيحة', 'error');
+
+            if (id) {
+                const idx = state.branches.findIndex(b => b.id === id);
+                if (idx > -1) state.branches[idx] = { id, name, address, lat, lng, radius };
+                showToast('تم تحديث بيانات الفرع', 'success');
+            } else {
+                state.branches.push({ id: 'b_' + Date.now(), name, address, lat, lng, radius });
+                showToast('تمت إضافة الفرع بنجاح', 'success');
+            }
+            saveState(true);
+            resetBranchForm();
+        }
+
+        function editBranch(id) {
+            const b = state.branches.find(x => x.id === id);
+            if (!b) return;
+            document.getElementById('branch-id').value = b.id;
+            document.getElementById('branch-name').value = b.name;
+            document.getElementById('branch-address').value = b.address || '';
+            document.getElementById('branch-lat').value = b.lat;
+            document.getElementById('branch-lng').value = b.lng;
+            document.getElementById('branch-radius').value = b.radius || 100;
+            document.getElementById('branch-form-heading').textContent = 'تعديل فرع: ' + b.name;
+            document.getElementById('btn-cancel-branch').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetBranchForm() {
+            document.getElementById('form-branch').reset();
+            document.getElementById('branch-id').value = '';
+            document.getElementById('paste-coords').value = '';
+            document.getElementById('branch-radius').value = 100;
+            document.getElementById('branch-form-heading').textContent = 'إضافة أو تعديل فرع';
+            document.getElementById('btn-cancel-branch').classList.add('hidden');
+        }
+
+        function deleteBranch(id, name) {
+            openConfirm('حذف فرع', `هل تريد حذف (${name})؟`, () => {
+                state.branches = state.branches.filter(b => b.id !== id);
+                saveState(true);
+                showToast('تم حذف الفرع', 'success');
+            });
+        }
+
+        function deleteLog(id) {
+            openConfirm('حذف سجل', 'هل تريد حذف سجل البصمة هذا نهائياً؟', () => {
+                state.logs = state.logs.filter(l => l.id !== id);
+                saveState(true);
+                showToast('تم حذف السجل', 'success');
+            });
+        }
+
+        function toggleAntiCheat(val) {
+            state.settings.antiCheat = val;
+            saveState(true);
+            showToast(val ? 'تم تفعيل حماية الجهاز' : 'تم إيقاف حماية الجهاز', 'info');
+        }
+
+        function updateAdminPin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('new-pin-input').value.trim();
+            if (pin.length < 4) return showToast('الرمز يجب أن يكون 4 أرقام على الأقل', 'error');
+            state.settings.pin = pin;
+            saveState(true);
+            document.getElementById('new-pin-input').value = '';
+            showToast('تم تحديث رمز الإدارة بنجاح', 'success');
+        }
+
+        /* ==========================================
+           RENDERING & CSV EXPORT
+           ========================================== */
+        function escapeHTML(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function toggleQuickSelect() {
+            document.getElementById('quick-select-box').classList.toggle('hidden');
+        }
+
+        function onQuickSelect(code) {
+            if (code) document.getElementById('emp-code-input').value = code;
+        }
+
+        function getBranchName(id) {
+            if (!id || id === 'any') return 'أي فرع';
+            const b = state.branches.find(x => x.id === id);
+            return b ? b.name : 'فرع محذوف';
+        }
+
+        function renderAll() {
+            // Dropdowns
+            const empBranch = document.getElementById('emp-branch');
+            const prevEB = empBranch.value;
+            empBranch.innerHTML = `<option value="any">أي فرع</option>` + state.branches.map(b => `<option value="${b.id}">${escapeHTML(b.name)}</option>`).join('');
+            if (prevEB) empBranch.value = prevEB;
+
+            const filterBranch = document.getElementById('filter-branch');
+            const prevFB = filterBranch.value;
+            filterBranch.innerHTML = `<option value="">كل الفروع</option>` + state.branches.map(b => `<option value="${escapeHTML(b.name)}">${escapeHTML(b.name)}</option>`).join('');
+            if (prevFB) filterBranch.value = prevFB;
+
+            const quickSel = document.getElementById('quick-emp-select');
+            quickSel.innerHTML = `<option value="">-- اختر اسمك --</option>` + state.employees.map(e => `<option value="${escapeHTML(e.code)}">${escapeHTML(e.name)} (${escapeHTML(e.code)})</option>`).join('');
+
+            // Today's recent list
+            const today = getISODate(new Date());
+            const todayLogs = state.logs.filter(l => l.date === today);
+            document.getElementById('today-count').textContent = `${todayLogs.length} سجل`;
+            const todayList = document.getElementById('today-list');
+            todayList.innerHTML = todayLogs.length ? todayLogs.slice(0, 10).map(l => `
+                <div class="recent-item">
+                    <div class="recent-left">
+                        <div class="code-badge ${l.type === 'حضور' ? 'badge-in' : 'badge-out'}">${escapeHTML(l.empCode)}</div>
+                        <div>
+                            <div style="font-weight: 800; font-size: 14px;">${escapeHTML(l.empName)}</div>
+                            <div style="font-size: 12px; color: var(--slate-500);">${escapeHTML(l.branchName)}</div>
+                        </div>
+                    </div>
+                    <div style="text-align: left;">
+                        <span class="tag ${l.type === 'حضور' ? 'badge-in' : 'badge-out'}">${escapeHTML(l.type)}</span>
+                        <div style="font-size: 12px; font-weight: 700; margin-top: 2px;" dir="ltr">${escapeHTML(l.time)}</div>
+                    </div>
+                </div>
+            `).join('') : `<p style="text-align: center; color: var(--slate-500); font-size: 13px; padding: 16px 0;">لا توجد بصمات مسجلة اليوم حتى الآن</p>`;
+
+            // Stats
+            const todayIn = todayLogs.filter(l => l.type === 'حضور');
+            document.getElementById('stat-total').textContent = todayIn.length;
+            document.getElementById('stat-maasara').textContent = todayIn.filter(l => (l.branchName || '').includes('المعصرة')).length;
+            document.getElementById('stat-oldcairo').textContent = todayIn.filter(l => (l.branchName || '').includes('مصر القديمة')).length;
+
+            // Logs Table
+            renderLogsTable();
+
+            // Employees List
+            document.getElementById('emp-count').textContent = `${state.employees.length} موظف`;
+            document.getElementById('employees-list').innerHTML = state.employees.length ? state.employees.map(e => `
+                <div class="list-card">
+                    <div class="recent-left">
+                        <div class="code-badge" style="background: #e0f2fe; color: #0369a1;">${escapeHTML(e.code)}</div>
+                        <div>
+                            <div style="font-weight: 800; font-size: 14px;">${escapeHTML(e.name)}</div>
+                            <div style="font-size: 12px; color: var(--teal-dark); font-weight: 700;">${escapeHTML(getBranchName(e.branchId))}</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 6px;">
+                        <button class="btn btn-light btn-sm" onclick="editEmployee('${e.id}')">تعديل</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteEmployee('${e.id}', '${escapeHTML(e.name)}')">حذف</button>
+                    </div>
+                </div>
+            `).join('') : `<p style="text-align: center; color: var(--slate-500); font-size: 13px;">لا يوجد موظفين</p>`;
+
+            // Branches List
+            document.getElementById('branches-list').innerHTML = state.branches.length ? state.branches.map(b => `
+                <div class="list-card">
+                    <div>
+                        <div style="font-weight: 800; font-size: 14px;">${escapeHTML(b.name)} <span class="pill">نطاق ${b.radius}م</span></div>
+                        <div style="font-size: 12px; color: var(--slate-500); margin-top: 2px;">${escapeHTML(b.address || '')}</div>
+                        <div style="font-size: 11px; color: var(--slate-500); font-family: monospace; margin-top: 2px;" dir="ltr">${Number(b.lat).toFixed(5)}, ${Number(b.lng).toFixed(5)}</div>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                        <a href="https://www.google.com/maps?q=${b.lat},${b.lng}" target="_blank" rel="noopener" class="btn btn-light btn-sm" style="text-decoration: none;">معاينة على خرائط جوجل</a>
+                        <button class="btn btn-light btn-sm" onclick="editBranch('${b.id}')">تعديل</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteBranch('${b.id}', '${escapeHTML(b.name)}')">حذف</button>
+                    </div>
+                </div>
+            `).join('') : `<p style="text-align: center; color: var(--slate-500); font-size: 13px;">لا توجد فروع</p>`;
+        }
+
+        function getFilteredLogs() {
+            const b = document.getElementById('filter-branch').value;
+            const d = document.getElementById('filter-date').value;
+            return state.logs.filter(l => (!b || l.branchName === b) && (!d || l.date === d));
+        }
+
+        function renderLogsTable() {
+            const rows = getFilteredLogs();
+            const tbody = document.getElementById('logs-tbody');
+            tbody.innerHTML = rows.length ? rows.map(l => `
+                <tr>
+                    <td style="font-weight: 700;">${escapeHTML(l.empName)}</td>
+                    <td style="font-family: monospace; font-weight: 700;">${escapeHTML(l.empCode)}</td>
+                    <td>${escapeHTML(l.branchName)}</td>
+                    <td><span class="tag ${l.type === 'حضور' ? 'badge-in' : 'badge-out'}">${escapeHTML(l.type)}</span></td>
+                    <td dir="ltr" style="font-weight: 700;">${escapeHTML(l.time)}</td>
+                    <td dir="ltr">${escapeHTML(l.date)}</td>
+                    <td>${l.dist != null ? l.dist + 'م' : '-'}</td>
+                    <td><button class="btn btn-danger btn-sm" onclick="deleteLog('${l.id}')">حذف</button></td>
+                </tr>
+            `).join('') : `<tr><td colspan="8" style="text-align: center; padding: 20px; color: var(--slate-500);">لا توجد سجلات</td></tr>`;
+        }
+
+        function resetLogFilters() {
+            document.getElementById('filter-branch').value = '';
+            document.getElementById('filter-date').value = '';
+            renderLogsTable();
+        }
+
+        function exportCSV() {
+            const rows = getFilteredLogs();
+            if (!rows.length) return showToast('لا توجد سجلات للتصدير', 'error');
+            const headers = ['الموظف', 'الكود', 'الفرع', 'النوع', 'الوقت', 'التاريخ', 'المسافة (متر)'];
+            const lines = [headers.join(',')].concat(rows.map(r => [
+                `"${(r.empName || '').replace(/"/g, '""')}"`,
+                `"${r.empCode || ''}"`,
+                `"${(r.branchName || '').replace(/"/g, '""')}"`,
+                `"${r.type || ''}"`,
+                `"${r.time || ''}"`,
+                `"${r.date || ''}"`,
+                `"${r.dist != null ? r.dist : ''}"`
+            ].join(',')));
+            const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `بصمة_سمارت_لاب_${getISODate(new Date())}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('تم تصدير ملف Excel بنجاح', 'success');
+        }
+
+        /* ==========================================
+           MODALS & TOAST
+           ========================================== */
+        function openConfirm(title, msg, onYes) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-msg').textContent = msg;
+            confirmCallback = onYes;
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+        function closeConfirm() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+            confirmCallback = null;
+        }
+        document.getElementById('confirm-yes').addEventListener('click', () => {
+            if (confirmCallback) confirmCallback();
+            closeConfirm();
+        });
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-box');
+            box.innerHTML = `<div class="toast ${type}">${escapeHTML(msg)}</div>`;
+            setTimeout(() => { box.innerHTML = ''; }, 3000);
+        }
+
+        /* ==========================================
+           INSTANT STARTUP
+           ========================================== */
+        initPWA();
+        updateClock();
+        setInterval(updateClock, 1000);
+        renderAll();
+        if (cloudUrl) {
+            pullFromCloud(false);
+            setInterval(() => { if (cloudUrl) pullFromCloud(false); }, 15000);
+        } else {
+            setCloudBadge('local');
+        }
+    </script>
+</body>
+</html>
